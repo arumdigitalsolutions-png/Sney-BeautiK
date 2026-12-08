@@ -1,0 +1,1065 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sney's Beautik — Price List &amp; Recent Work</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #e7e4df;
+      --surface: #f4f2ee;
+      --surface-2: #dedad3;
+      --ink: #23211f;
+      --muted: #5c5751;
+      --border: #c8c2b8;
+      --accent: #3a3530;
+      --accent-soft: #d5cfc5;
+      --shadow: 0 12px 28px rgba(35, 33, 31, 0.08);
+      --shadow-hover: 0 18px 38px rgba(35, 33, 31, 0.14);
+      --radius: 20px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg);
+      color: var(--ink);
+      line-height: 1.55;
+      padding-bottom: 118px;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .topbar {
+      background: var(--ink);
+      color: var(--surface);
+      text-align: center;
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      padding: 10px 16px;
+    }
+
+    .container {
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    header.hero {
+      padding: 34px 0 24px;
+      text-align: center;
+    }
+
+    .logo-wrap {
+      width: 112px;
+      height: 112px;
+      margin: 0 auto 14px;
+      border-radius: 50%;
+      overflow: hidden;
+      border: 2px solid var(--border);
+      box-shadow: var(--shadow);
+      background: var(--ink);
+    }
+
+    .logo-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    h1 {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: clamp(2.15rem, 5.5vw, 3.2rem);
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--ink);
+      line-height: 1.08;
+      margin-bottom: 6px;
+    }
+
+    .tagline {
+      font-size: 0.78rem;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 10px;
+    }
+
+    .hero p {
+      max-width: 580px;
+      margin: 0 auto;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    .section-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 28px 0 14px;
+    }
+
+    .section-head h2 {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: clamp(1.55rem, 3.6vw, 2.05rem);
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .section-head span {
+      font-size: 0.78rem;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    /* Recent Work Gallery — 2 items per row */
+    .work-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+      margin-bottom: 36px;
+    }
+
+    @media (max-width: 600px) {
+      .work-grid {
+        gap: 12px;
+      }
+    }
+
+    .work-card {
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      box-shadow: var(--shadow);
+      transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+    }
+
+    .work-card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-hover);
+      border-color: var(--accent);
+    }
+
+    .work-media {
+      aspect-ratio: 4 / 5;
+      background: var(--surface-2);
+      overflow: hidden;
+    }
+
+    .work-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.4s ease;
+    }
+
+    .work-card:hover .work-media img {
+      transform: scale(1.03);
+    }
+
+    .work-body {
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+    }
+
+    @media (max-width: 600px) {
+      .work-body {
+        padding: 11px;
+      }
+    }
+
+    .work-title {
+      font-size: 0.92rem;
+      font-weight: 800;
+      color: var(--ink);
+      margin-bottom: 3px;
+    }
+
+    .work-note {
+      font-size: 0.76rem;
+      color: var(--muted);
+      margin-bottom: 10px;
+    }
+
+    .btn-inspo {
+      margin-top: auto;
+      width: 100%;
+      padding: 9px 12px;
+      border-radius: 12px;
+      border: 1.5px solid var(--ink);
+      background: transparent;
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .btn-inspo:hover,
+    .btn-inspo.picked {
+      background: var(--ink);
+      color: var(--surface);
+    }
+
+    /* Two-column Price List Panel */
+    .pricelist-card {
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+      box-shadow: var(--shadow);
+      margin-bottom: 36px;
+    }
+
+    .pricelist-sub {
+      text-align: center;
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 1.25rem;
+      color: var(--muted);
+      margin-bottom: 20px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .price-columns {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 24px;
+    }
+
+    @media (max-width: 720px) {
+      .price-columns {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .price-group h3 {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 1.35rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      margin-bottom: 10px;
+      padding-bottom: 6px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .service-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 9px 0;
+      border-bottom: 1px dashed var(--border);
+    }
+
+    .service-row:last-child {
+      border-bottom: none;
+    }
+
+    .service-info {
+      flex: 1;
+    }
+
+    .service-name {
+      font-size: 0.86rem;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .service-price {
+      font-size: 0.84rem;
+      font-weight: 800;
+      color: var(--accent);
+    }
+
+    .service-controls {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .btn-add-sm {
+      padding: 6px 11px;
+      border-radius: 10px;
+      border: none;
+      background: var(--ink);
+      color: var(--surface);
+      font-family: inherit;
+      font-size: 0.75rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .qty-mini {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      background: var(--accent-soft);
+      border: 1px solid var(--accent);
+      border-radius: 10px;
+      padding: 2px 6px;
+      font-size: 0.76rem;
+      font-weight: 800;
+    }
+
+    .qty-mini button {
+      border: none;
+      background: transparent;
+      color: var(--ink);
+      font-weight: 800;
+      cursor: pointer;
+      padding: 0 3px;
+    }
+
+    /* Info Accordions / Cards */
+    .info-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+      margin-bottom: 44px;
+    }
+
+    @media (max-width: 820px) {
+      .info-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .info-box {
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      box-shadow: var(--shadow);
+    }
+
+    .info-box h3 {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 1.35rem;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+
+    .info-box ul {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    .info-box li strong {
+      color: var(--ink);
+    }
+
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 24px 0 36px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.84rem;
+    }
+
+    /* Floating Bag Bubble */
+    .floating-cart-wrap {
+      position: fixed;
+      bottom: 20px;
+      left: 0;
+      right: 0;
+      display: flex;
+      justify-content: center;
+      padding: 0 16px;
+      z-index: 60;
+      pointer-events: none;
+    }
+
+    .cart-bubble {
+      pointer-events: auto;
+      display: inline-flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+      min-width: min(350px, 100%);
+      max-width: 540px;
+      padding: 12px 22px;
+      border-radius: 999px;
+      background: var(--ink);
+      color: var(--surface);
+      border: 1.5px solid var(--border);
+      box-shadow: 0 16px 38px rgba(35, 33, 31, 0.3);
+      font-family: inherit;
+      cursor: pointer;
+      transition: transform 0.2s ease;
+    }
+
+    .cart-bubble:hover {
+      transform: translateY(-2px);
+    }
+
+    .cart-bubble-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.88rem;
+      font-weight: 700;
+    }
+
+    .cart-count-pill {
+      background: var(--surface);
+      color: var(--ink);
+      font-size: 0.78rem;
+      font-weight: 800;
+      padding: 3px 9px;
+      border-radius: 999px;
+    }
+
+    .cart-bubble-right {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.94rem;
+      font-weight: 800;
+    }
+
+    .cart-cta-label {
+      background: rgba(255, 255, 255, 0.16);
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+    }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(35, 33, 31, 0.56);
+      backdrop-filter: blur(3px);
+      display: none;
+      align-items: flex-end;
+      justify-content: center;
+      z-index: 80;
+      padding: 16px;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    @media (min-width: 640px) {
+      .modal-backdrop {
+        align-items: center;
+      }
+    }
+
+    .modal-panel {
+      width: 100%;
+      max-width: 540px;
+      max-height: 86vh;
+      overflow-y: auto;
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      border-radius: 22px;
+      padding: 24px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.25);
+    }
+
+    .modal-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 14px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .modal-head h3 {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 1.55rem;
+      font-weight: 700;
+    }
+
+    .close-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--ink);
+      font-size: 1.1rem;
+      cursor: pointer;
+    }
+
+    .inspo-banner {
+      background: var(--accent-soft);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 12px;
+      font-size: 0.8rem;
+      margin-bottom: 12px;
+      display: none;
+    }
+
+    .inspo-banner.show {
+      display: block;
+    }
+
+    .cart-items {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .cart-empty {
+      text-align: center;
+      color: var(--muted);
+      padding: 18px 10px;
+      font-size: 0.88rem;
+    }
+
+    .cart-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 10px 12px;
+    }
+
+    .cart-row-title {
+      font-size: 0.86rem;
+      font-weight: 700;
+    }
+
+    .cart-row-meta {
+      font-size: 0.74rem;
+      color: var(--muted);
+    }
+
+    .cart-row-right {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      white-space: nowrap;
+    }
+
+    .cart-row-subtotal {
+      font-size: 0.86rem;
+      font-weight: 800;
+    }
+
+    .total-box {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 0 16px;
+      border-top: 1px solid var(--border);
+      font-size: 1rem;
+      font-weight: 800;
+    }
+
+    .total-amount {
+      font-size: 1.25rem;
+    }
+
+    .modal-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .btn-send {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      padding: 13px 16px;
+      border-radius: 12px;
+      border: none;
+      background: var(--ink);
+      color: var(--surface);
+      font-family: inherit;
+      font-size: 0.9rem;
+      font-weight: 700;
+      text-decoration: none;
+      cursor: pointer;
+    }
+
+    .btn-copy {
+      width: 100%;
+      padding: 10px 14px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: transparent;
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 0.84rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 86px;
+      left: 50%;
+      transform: translateX(-50%) translateY(40px);
+      background: var(--ink);
+      color: var(--surface);
+      padding: 9px 18px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.25s ease;
+      z-index: 90;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+  </style>
+</head>
+<body>
+  <div class="topbar">Sney's Beautik &bull; Emndeni, Soweto</div>
+
+  <div class="container">
+    <header class="hero">
+      <div class="logo-wrap">
+        <img src="IMG_4830.jpg" alt="Sney's Beautik logo" />
+      </div>
+      <h1>Sney's Beautik</h1>
+      <div class="tagline">Elevate Your Beauty</div>
+      <p>Polygel, Gel-X &amp; Builder Gel sets, custom add-ons, and recent studio work. Pick your inspo or services and book directly on WhatsApp.</p>
+    </header>
+
+    <div class="section-head">
+      <h2>Recent Work</h2>
+      <span>Tap a set to include it as your inspo</span>
+    </div>
+
+    <section class="work-grid" id="recentWork">
+      <article class="work-card" data-inspo="Set 1 (IMG_4825.jpg) — Long Stiletto Animal Print &amp; Gold Ring Detail">
+        <div class="work-media">
+          <img src="IMG_4825.jpg" alt="Long stiletto animal print nails with gold ring detail" loading="lazy" />
+        </div>
+        <div class="work-body">
+          <h3 class="work-title">Animal Print Stiletto Set</h3>
+          <p class="work-note">Long sculpted shape with gold detail</p>
+          <button type="button" class="btn-inspo">Use as Inspo</button>
+        </div>
+      </article>
+
+      <article class="work-card" data-inspo="Set 2 (IMG_4826.jpg) — Almond French Animal Print &amp; 3D Chrome Accents">
+        <div class="work-media">
+          <img src="IMG_4826.jpg" alt="Almond nails with animal print French tips and 3D accent" loading="lazy" />
+        </div>
+        <div class="work-body">
+          <h3 class="work-title">Almond French &amp; 3D Accent</h3>
+          <p class="work-note">Sheer base, print tips &amp; raised art</p>
+          <button type="button" class="btn-inspo">Use as Inspo</button>
+        </div>
+      </article>
+
+      <article class="work-card" data-inspo="Set 3 (IMG_4827.jpg) — Pink French, 3D Flower &amp; Print Mix">
+        <div class="work-media">
+          <img src="IMG_4827.jpg" alt="Almond nails with pink French, 3D flower and accent art" loading="lazy" />
+        </div>
+        <div class="work-body">
+          <h3 class="work-title">Pink French &amp; 3D Flower</h3>
+          <p class="work-note">Playful floral &amp; mixed accent set</p>
+          <button type="button" class="btn-inspo">Use as Inspo</button>
+        </div>
+      </article>
+
+      <article class="work-card" data-inspo="Set 4 (IMG_4828.jpg) — Long Crimson French with Floral Art">
+        <div class="work-media">
+          <img src="IMG_4828.jpg" alt="Long pointed nails with crimson French tips and flower art" loading="lazy" />
+        </div>
+        <div class="work-body">
+          <h3 class="work-title">Crimson French &amp; Blooms</h3>
+          <p class="work-note">Long tips with red French &amp; flower detail</p>
+          <button type="button" class="btn-inspo">Use as Inspo</button>
+        </div>
+      </article>
+    </section>
+
+    <div class="section-head">
+      <h2>Price List</h2>
+      <span>Polygel &bull; Gel-X &bull; Builder Gel</span>
+    </div>
+
+    <section class="pricelist-card" id="priceList">
+      <div class="pricelist-sub">Tap <strong>+ Add</strong> to estimate your total and send your booking on WhatsApp</div>
+      <div class="price-columns">
+        <div class="price-group">
+          <h3>Plain Nails</h3>
+          <div id="plainNailsList"></div>
+        </div>
+        <div class="price-group">
+          <h3>Add-Ons</h3>
+          <div id="addOnsList"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="info-grid">
+      <div class="info-box">
+        <h3>Booking Policy</h3>
+        <ul>
+          <li><strong>Inspo:</strong> Send nail inspo in advance so design recreation can be confirmed.</li>
+          <li><strong>Deposit:</strong> R100 non-refundable deposit goes toward your final price (immediate payment only; no Cashsend/E-Wallet).</li>
+          <li><strong>Time &amp; Rules:</strong> 15-min grace period; 24hrs notice to reschedule/cancel; no extra guests or kids.</li>
+          <li><strong>Soak Off:</strong> Book soak off in advance if needed for hands and/or toes.</li>
+        </ul>
+      </div>
+
+      <div class="info-box">
+        <h3>Referral Deal</h3>
+        <ul>
+          <li><strong>50% Off Next Nail Set</strong> when you refer <strong>3 people</strong>.</li>
+          <li>Referred clients must be new clients who have never booked before.</li>
+          <li>They must book and complete their appointments.</li>
+        </ul>
+      </div>
+
+      <div class="info-box">
+        <h3>Studio &amp; Banking</h3>
+        <ul>
+          <li><strong>Location:</strong> Emndeni, Soweto</li>
+          <li><strong>WhatsApp:</strong> 081 287 7966</li>
+          <li><strong>Bank:</strong> Capitec Bank &bull; Acc: 2515223806</li>
+          <li><strong>Holder &amp; Branch:</strong> Ms S Khumalo &bull; 470010 (Ref: Name &amp; Date)</li>
+        </ul>
+      </div>
+    </section>
+  </div>
+
+  <footer>
+    <div class="container">
+      Sney's Beautik &bull; Emndeni, Soweto &bull; WhatsApp: 081 287 7966
+    </div>
+  </footer>
+
+  <!-- Floating Bag Bubble -->
+  <div class="floating-cart-wrap">
+    <button type="button" class="cart-bubble" id="openCartBtn" aria-label="Open booking bag">
+      <span class="cart-bubble-left">
+        <span>Booking Bag</span>
+        <span class="cart-count-pill" id="bubbleCount">0</span>
+      </span>
+      <span class="cart-bubble-right">
+        <span id="bubbleTotal">R0</span>
+        <span class="cart-cta-label">Review</span>
+      </span>
+    </button>
+  </div>
+
+  <!-- Booking Modal -->
+  <div class="modal-backdrop" id="cartModal" aria-hidden="true">
+    <div class="modal-panel" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <div class="modal-head">
+        <h3 id="modalTitle">Your Booking Summary</h3>
+        <button type="button" class="close-btn" id="closeCartBtn" aria-label="Close booking summary">&times;</button>
+      </div>
+
+      <div class="inspo-banner" id="inspoBanner"></div>
+      <div class="cart-items" id="cartItemsContainer"></div>
+
+      <div class="total-box">
+        <span>Estimated Total</span>
+        <span class="total-amount" id="modalTotal">R0</span>
+      </div>
+
+      <div class="modal-actions">
+        <a class="btn-send" id="whatsappOrderBtn" href="#" target="_blank" rel="noopener">Book via WhatsApp (081 287 7966)</a>
+        <button type="button" class="btn-copy" id="copyOrderBtn">Copy Booking Summary</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast">Updated</div>
+
+  <script>
+    const WHATSAPP_NUMBER = "27812877966";
+
+    const PLAIN_NAILS = [
+      { id: "short-medium", name: "Short/Medium", price: 250 },
+      { id: "long", name: "Long", price: 270 },
+      { id: "x-long", name: "X-Long", price: 300 },
+      { id: "plain-toes", name: "Plain Toes", price: 150 },
+      { id: "french-toes", name: "French Toes", price: 180 },
+      { id: "buff-and-shine", name: "Buff And Shine", price: 100 }
+    ];
+
+    const ADD_ONS = [
+      { id: "french", name: "French", price: 50 },
+      { id: "double-french", name: "Double French", price: 80 },
+      { id: "ombre-marble", name: "Ombre / Marble", price: 50 },
+      { id: "cateye-chrome", name: "Cateye/Chrome", price: 50 },
+      { id: "3d-swirls", name: "3D Swirls (per nail)", price: 10 },
+      { id: "charms", name: "Charms (per nail)", price: 10 },
+      { id: "sculpted-3d-art", name: "Sculptured/3D Art (per nail)", price: 20 },
+      { id: "soak-off-my-work", name: "Soak Off (My Work)", price: 60 },
+      { id: "soak-off-foreign", name: "Soak Off (Foreign)", price: 80 },
+      { id: "toes-soak-off", name: "Toes Soak Off", price: 50 }
+    ];
+
+    const ALL_SERVICES = [...PLAIN_NAILS, ...ADD_ONS];
+    const cart = new Map();
+    let selectedInspo = "";
+
+    const toast = document.getElementById("toast");
+    function showToast(msg) {
+      toast.textContent = msg;
+      toast.classList.add("show");
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(() => toast.classList.remove("show"), 1800);
+    }
+
+    function formatRand(num) {
+      return "R" + Number(num).toLocaleString("en-ZA");
+    }
+
+    function addService(id) {
+      const svc = ALL_SERVICES.find((s) => s.id === id);
+      if (!svc) return;
+      const existing = cart.get(id);
+      if (existing) {
+        existing.qty += 1;
+      } else {
+        cart.set(id, { id: svc.id, name: svc.name, price: svc.price, qty: 1 });
+      }
+      syncAll();
+      showToast(`Added ${svc.name}`);
+    }
+
+    function updateQty(id, newQty) {
+      if (newQty <= 0) {
+        cart.delete(id);
+      } else {
+        const existing = cart.get(id);
+        if (existing) existing.qty = newQty;
+      }
+      syncAll();
+    }
+
+    function renderPriceGroup(containerId, items) {
+      const el = document.getElementById(containerId);
+      el.innerHTML = items
+        .map((svc) => {
+          const inCart = cart.get(svc.id);
+          const controlHtml = !inCart
+            ? `<button type="button" class="btn-add-sm" data-add="${svc.id}">+ Add</button>`
+            : `<div class="qty-mini">
+                 <button type="button" class="dec-sm" data-id="${svc.id}">&minus;</button>
+                 <span>${inCart.qty}</span>
+                 <button type="button" class="inc-sm" data-id="${svc.id}">+</button>
+               </div>`;
+          return `
+            <div class="service-row">
+              <div class="service-info">
+                <div class="service-name">${svc.name}</div>
+                <div class="service-price">${formatRand(svc.price)}</div>
+              </div>
+              <div class="service-controls">${controlHtml}</div>
+            </div>
+          `;
+        })
+        .join("");
+
+      el.querySelectorAll("[data-add]").forEach((btn) => {
+        btn.addEventListener("click", () => addService(btn.dataset.add));
+      });
+      el.querySelectorAll(".dec-sm").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const cur = cart.get(btn.dataset.id);
+          if (cur) updateQty(btn.dataset.id, cur.qty - 1);
+        });
+      });
+      el.querySelectorAll(".inc-sm").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const cur = cart.get(btn.dataset.id);
+          if (cur) updateQty(btn.dataset.id, cur.qty + 1);
+        });
+      });
+    }
+
+    function buildBookingMessage() {
+      const lines = ["Hi Sney's Beautik! I'd like to book an appointment.", ""];
+      let total = 0;
+
+      if (selectedInspo) {
+        lines.push(`Inspo selected: ${selectedInspo}`);
+      }
+
+      if (cart.size > 0) {
+        lines.push("Selected services / add-ons:");
+        cart.forEach((item) => {
+          const sub = item.price * item.qty;
+          total += sub;
+          lines.push(`• ${item.qty}x ${item.name} — ${formatRand(sub)}`);
+        });
+        lines.push(`Estimated total: ${formatRand(total)}`);
+      } else if (!selectedInspo) {
+        lines.push("Please share available slots for my appointment.");
+      }
+
+      lines.push("", "Ready to pay the R100 deposit to lock my slot.");
+      return lines.join("\n");
+    }
+
+    function syncModalAndBubble() {
+      let count = 0;
+      let total = 0;
+      cart.forEach((item) => {
+        count += item.qty;
+        total += item.price * item.qty;
+      });
+
+      document.getElementById("bubbleCount").textContent = count;
+      document.getElementById("bubbleTotal").textContent = formatRand(total);
+      document.getElementById("modalTotal").textContent = formatRand(total);
+
+      const banner = document.getElementById("inspoBanner");
+      if (selectedInspo) {
+        banner.textContent = "Selected Inspo: " + selectedInspo;
+        banner.classList.add("show");
+      } else {
+        banner.classList.remove("show");
+      }
+
+      const container = document.getElementById("cartItemsContainer");
+      if (cart.size === 0) {
+        container.innerHTML = `<div class="cart-empty">No services added yet. Tap "+ Add" on any option in the price list or pick a recent set above.</div>`;
+      } else {
+        container.innerHTML = Array.from(cart.values())
+          .map(
+            (item) => `
+          <div class="cart-row" data-id="${item.id}">
+            <div>
+              <div class="cart-row-title">${item.name}</div>
+              <div class="cart-row-meta">${formatRand(item.price)} each</div>
+            </div>
+            <div class="cart-row-right">
+              <div class="qty-mini">
+                <button type="button" class="m-dec">&minus;</button>
+                <span>${item.qty}</span>
+                <button type="button" class="m-inc">+</button>
+              </div>
+              <span class="cart-row-subtotal">${formatRand(item.price * item.qty)}</span>
+            </div>
+          </div>
+        `
+          )
+          .join("");
+
+        container.querySelectorAll(".m-dec").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const id = btn.closest(".cart-row").dataset.id;
+            const cur = cart.get(id);
+            if (cur) updateQty(id, cur.qty - 1);
+          });
+        });
+
+        container.querySelectorAll(".m-inc").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const id = btn.closest(".cart-row").dataset.id;
+            const cur = cart.get(id);
+            if (cur) updateQty(id, cur.qty + 1);
+          });
+        });
+      }
+
+      document.getElementById("whatsappOrderBtn").href =
+        `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(buildBookingMessage())}`;
+    }
+
+    function syncAll() {
+      renderPriceGroup("plainNailsList", PLAIN_NAILS);
+      renderPriceGroup("addOnsList", ADD_ONS);
+      syncModalAndBubble();
+    }
+
+    document.querySelectorAll(".work-card").forEach((card) => {
+      const btn = card.querySelector(".btn-inspo");
+      btn.addEventListener("click", () => {
+        const inspoText = card.dataset.inspo;
+        if (selectedInspo === inspoText) {
+          selectedInspo = "";
+          btn.textContent = "Use as Inspo";
+          btn.classList.remove("picked");
+          showToast("Cleared inspo selection");
+        } else {
+          document.querySelectorAll(".btn-inspo").forEach((b) => {
+            b.textContent = "Use as Inspo";
+            b.classList.remove("picked");
+          });
+          selectedInspo = inspoText;
+          btn.textContent = "Inspo Selected ✓";
+          btn.classList.add("picked");
+          showToast("Inspo added to booking");
+        }
+        syncModalAndBubble();
+      });
+    });
+
+    const cartModal = document.getElementById("cartModal");
+    document.getElementById("openCartBtn").addEventListener("click", () => {
+      cartModal.classList.add("open");
+      cartModal.setAttribute("aria-hidden", "false");
+    });
+
+    function closeModal() {
+      cartModal.classList.remove("open");
+      cartModal.setAttribute("aria-hidden", "true");
+    }
+
+    document.getElementById("closeCartBtn").addEventListener("click", closeModal);
+    cartModal.addEventListener("click", (e) => {
+      if (e.target === cartModal) closeModal();
+    });
+
+    document.getElementById("copyOrderBtn").addEventListener("click", async () => {
+      try {
+        await navigator.clipboard.writeText(buildBookingMessage());
+        showToast("Booking summary copied");
+      } catch {
+        showToast("Tap Book via WhatsApp");
+      }
+    });
+
+    syncAll();
+  </script>
+</body>
+</html>
